@@ -1,0 +1,9 @@
+{
+  "name": "JANNU AI Assistant",
+  "short_name": "JANNU AI",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#070516",
+  "theme_color": "#09051b",
+  "icons": []
+}

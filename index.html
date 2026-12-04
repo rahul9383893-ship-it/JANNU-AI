@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#09051b">
+<link rel="manifest" href="manifest.json">
+<title>JANNU AI</title>
+<style>
+:root{--pink:#e34cff;--cyan:#16d9ff;--bg:#070516}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 18% 15%,#241052 0,#09051b 48%,#02030b 100%);color:#fff;font-family:system-ui,Arial,sans-serif}
+main{max-width:520px;margin:auto;padding:16px 14px 28px}
+header{display:flex;justify-content:space-between;align-items:center}
+h1{margin:4px 0;color:#e879ff;letter-spacing:4px;font-size:30px;text-shadow:0 0 16px #b000ff}
+.sub{color:#c7b9df;font-size:12px;letter-spacing:1px}
+.pill{border:1px solid #a34cff;border-radius:30px;padding:8px 12px;color:#d9b8ff;background:#160c2b}
+.hero{display:grid;grid-template-columns: minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:center;margin:18px 0}
+.portrait{width:100%;aspect-ratio:1/1.18;object-fit:cover;object-position:top center;border-radius:25px;border:2px solid var(--cyan);box-shadow:0 0 20px #8a20ff}
+.bubble{border:2px solid var(--pink);border-radius:20px;padding:15px 10px;text-align:center;font-size:18px;box-shadow:0 0 16px #7d1bdb}
+.status{margin-top:12px;border:1px solid #168dff;border-radius:16px;padding:10px;font-size:13px;line-height:1.9;color:#d9eaff}
+h2{font-size:16px;text-align:center;color:#b9eaff;margin:22px 0 10px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+button,.action{border:1px solid #a64cff;background:#170c35;color:white;border-radius:15px;padding:13px 8px;font-size:15px;box-shadow:0 0 10px #451078;text-decoration:none;text-align:center}
+button:active,.action:active{background:#57228b}
+.primary{background:linear-gradient(100deg,#123b88,#7716a7);border:1px solid var(--cyan);font-size:18px;padding:17px}
+.panel{margin-top:14px;padding:14px;border:1px solid #6931b0;border-radius:18px;background:#100a25}
+input,textarea{width:100%;margin:6px 0;padding:12px;border-radius:10px;border:1px solid #67409b;background:#080719;color:white;font:inherit}
+textarea{min-height:75px;resize:vertical}
+.row{display:flex;gap:8px}.row>*{flex:1}
+small,footer{color:#bcaed7;font-size:12px}
+footer{text-align:center;margin:22px 0 8px}
+</style>
+</head>
+<body><main>
+<header><span class="pill">☰</span><div style="text-align:center"><h1>JANNU</h1><div class="sub">YOUR PERSONAL ASSISTANT</div></div><span class="pill">⚙</span></header>
+<section class="hero">
+<img class="portrait" src="avatar.jpg" alt="JANNU anime assistant avatar">
+<div><div class="bubble" id="reply">हाँ, बताओ! मैं सुन रही हूँ ❤️<br><small>— Jannu</small></div>
+<div class="status">🕒 <span id="clock">--:--</span><br>📅 <span id="date">--</span><br>🔋 <span id="battery">बैटरी जानकारी उपलब्ध नहीं</span><br>🟢 JANNU तैयार</div></div>
+</section>
+<h2>आप क्या करना चाहते हैं?</h2>
+<div class="grid">
+<button onclick="command('समय बताओ')">🕒 समय बताओ</button>
+<button onclick="command('तारीख बताओ')">📅 तारीख बताओ</button>
+<button onclick="battery()">🔋 बैटरी बताओ</button>
+<button onclick="torchHelp()">🔦 टॉर्च</button>
+<button onclick="window.open('https://www.youtube.com','_blank')">▶ YouTube</button>
+<button onclick="window.open('https://www.google.com','_blank')">🌐 Google</button>
+<button onclick="searchWeb()">🔎 कुछ खोजो</button>
+<button onclick="speak('हाँ, बताओ! मैं सुन रही हूँ।')">💜 JANNU बोलो</button>
+</div>
+<section class="panel">
+<h2>🎙️ आवाज़ से बात करो</h2>
+<button class="primary" style="width:100%" onclick="listen()">🎤 सुनना शुरू करो</button>
+<button style="width:100%;margin-top:8px" onclick="stopListening()">⏹ सुनना बंद करो</button>
+<p id="heard" style="font-size:13px;color:#bdeaff">माइक बटन दबाकर बोलें।</p>
+</section>
+<section class="panel">
+<h2>💬 WhatsApp संदेश</h2>
+<input id="phone" inputmode="tel" placeholder="मोबाइल नंबर (देश कोड सहित, जैसे 91...)">
+<textarea id="message" placeholder="अपना संदेश लिखें"></textarea>
+<button style="width:100%" onclick="openWhatsApp()">WhatsApp में चैट खोलो</button>
+<small>मैसेज WhatsApp में खुलेगा; भेजने से पहले तुम खुद जाँचकर Send दबाओगे।</small>
+</section>
+<section class="panel">
+<h2>📞 फोन कॉल</h2>
+<input id="callnumber" inputmode="tel" placeholder="फोन नंबर लिखें">
+<a class="action" style="display:block" id="calllink" href="tel:">फोन डायलर खोलो</a>
+<small>कॉल करने से पहले फोन के डायलर में नंबर जाँचो और खुद कॉल दबाओ।</small>
+</section>
+<footer>JANNU AI · Free starter · No API key<br>लोकल कमांड और फोन के सुरक्षित इंटेंट</footer>
+</main>
+<script>
+const reply=document.getElementById('reply');
+function speak(t){reply.textContent=t; if('speechSynthesis' in window){let u=new SpeechSynthesisUtterance(t);u.lang='hi-IN';speechSynthesis.cancel();speechSynthesis.speak(u)}}
+function command(q){let s=q.toLowerCase();if(s.includes('jannu')||s.includes('जानू'))speak('हाँ बेबी, बताओ! मैं सुन रही हूँ।');else if(s.includes('समय'))speak('अभी समय है '+new Date().toLocaleTimeString('hi-IN'));else if(s.includes('तारीख'))speak('आज की तारीख है '+new Date().toLocaleDateString('hi-IN'));else speak('यह कमांड अभी मेरी सूची में नहीं है।')}
+function battery(){if(navigator.getBattery){navigator.getBattery().then(b=>{let t='बैटरी '+Math.round(b.level*100)+' प्रतिशत है';document.getElementById('battery').textContent=t;speak(t)}).catch(()=>speak('बैटरी जानकारी उपलब्ध नहीं है'))}else speak('इस ब्राउज़र में बैटरी जानकारी उपलब्ध नहीं है')}
+function torchHelp(){speak('टॉर्च के लिए फोन के Quick Settings में Torch दबाएँ। ब्राउज़र को टॉर्च की सीधी अनुमति नहीं है।')}
+function searchWeb(){let q=prompt('क्या खोजना है?');if(q)window.open('https://www.google.com/search?q='+encodeURIComponent(q),'_blank')}
+function openWhatsApp(){let n=document.getElementById('phone').value.replace(/\D/g,'');let m=document.getElementById('message').value;if(!n||!m){speak('कृपया नंबर और संदेश दोनों लिखें।');return}window.open('https://wa.me/'+n+'?text='+encodeURIComponent(m),'_blank')}
+document.getElementById('callnumber').addEventListener('input',e=>document.getElementById('calllink').href='tel:'+e.target.value.replace(/[^\d+]/g,''));
+let recognition=null,active=false;
+function listen(){let SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){speak('इस ब्राउज़र में वॉइस पहचान उपलब्ध नहीं है। Chrome में कोशिश करो।');return}if(active)return;active=true;recognition=new SR();recognition.lang='hi-IN';recognition.continuous=true;recognition.interimResults=false;recognition.onresult=e=>{let t=e.results[e.results.length-1][0].transcript;document.getElementById('heard').textContent='तुमने कहा: '+t;command(t)};recognition.onerror=()=>{document.getElementById('heard').textContent='माइक की अनुमति या इंटरनेट जाँचो।'};recognition.onend=()=>{if(active){try{recognition.start()}catch(e){}}};recognition.start();document.getElementById('heard').textContent='JANNU सुन रही है…'}
+function stopListening(){active=false;if(recognition)recognition.stop();if('speechSynthesis'in window)speechSynthesis.cancel();document.getElementById('heard').textContent='सुनना बंद है।'}
+function update(){let d=new Date();document.getElementById('clock').textContent=d.toLocaleTimeString('hi-IN');document.getElementById('date').textContent=d.toLocaleDateString('hi-IN')}
+update();setInterval(update,1000);
+if('serviceWorker'in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script></body></html>
